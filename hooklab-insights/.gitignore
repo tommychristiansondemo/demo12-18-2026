@@ -1,0 +1,11 @@
+node_modules
+cdk.out
+dist
+*.log
+.env
+build
+__pycache__
+*.pyc
+*.zip
+prof
+projectknowledge.md

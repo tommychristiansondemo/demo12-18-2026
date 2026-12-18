@@ -1,0 +1,9 @@
+node_modules/
+cdk.out/
+dist/
+build/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.env

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookLab - webhook inspector</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><h1>HookLab</h1><span class="tag">webhook inspector &amp; payment-event simulator</span><a id="insights" class="navlink" href="https://insights.awsteach.com/">Insights &amp; AI chatbot &#8599;</a><span id="who"></span><button id="logout" hidden>Sign out</button></header>
+
+<main id="auth">
+  <section class="card narrow">
+    <h2 id="auth-title">Sign in</h2>
+    <form id="auth-form">
+      <label>Username <input id="u" autocomplete="username" required minlength="1" maxlength="64"></label>
+      <label>Password <input id="p" type="password" autocomplete="current-password" required minlength="6" maxlength="64"></label>
+      <button type="submit" id="auth-submit">Sign in</button>
+      <p class="muted">Demo only: pick any username and a password of 6+ characters. No email needed. <a href="#" id="toggle">Need an account? Register</a></p>
+      <p id="auth-err" class="err"></p>
+    </form>
+  </section>
+</main>
+
+<main id="app" hidden>
+  <aside>
+    <h3>Endpoints</h3>
+    <form id="new-ep"><input id="ep-name" placeholder="New endpoint name" maxlength="60" required><button>Create</button></form>
+    <ul id="ep-list"></ul>
+    <p id="ep-err" class="err"></p>
+  </aside>
+  <section id="detail" class="card" hidden>
+    <div class="row"><h2 id="ep-title"></h2><button id="ep-del" class="danger">Delete</button></div>
+    <p>Capture URL (any method): <code id="ep-url"></code> <button id="copy-url">Copy</button></p>
+    <p>Signing secret: <code id="ep-secret"></code> <button id="copy-secret">Copy</button></p>
+    <p class="muted">Sign requests with header <code>X-HookLab-Signature: t=&lt;unix&gt;,v1=&lt;hex HMAC-SHA256 of "t.body"&gt;</code>. Try: <code id="ep-curl"></code></p>
+
+    <div class="card inner">
+      <h3>Simulator</h3>
+      <div class="row">
+        <select id="sim-type"><option>payment.completed</option><option>payment.reversed</option><option>payment.expired</option><option>disbursement.failed</option></select>
+        <input id="sim-url" placeholder="Target URL (blank = this endpoint)" class="grow">
+        <button id="sim-go">Send signed event</button>
+      </div>
+      <pre id="sim-out" hidden></pre>
+    </div>
+
+    <h3>Captured requests <span id="live" class="muted">live</span></h3>
+    <div id="events"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

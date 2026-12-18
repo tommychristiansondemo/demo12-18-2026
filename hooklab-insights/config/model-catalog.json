@@ -1,0 +1,100 @@
+{
+  "_comment": "Model Lab catalog. quality = editorial 0-100 index chosen for this demo (NOT a benchmark). prices = approximate public on-demand USD per 1M tokens (verify on the Bedrock pricing page). typicalLatencyMs = observed baseline for a tiny tool-calling request, replaced by live probe results after each evaluation.",
+  "scoring": {
+    "costBlend": "(3*priceIn + priceOut)/4",
+    "normalisation": "quality: linear min..max; cost and latency: log scale min..max (cheaper/faster = higher); all 0-100 across the 8 models"
+  },
+  "models": [
+    {
+      "id": "claude-opus-4-6",
+      "name": "Claude Opus 4.6",
+      "vendor": "Anthropic",
+      "modelId": "us.anthropic.claude-opus-4-6-v1",
+      "strengths": "Deepest reasoning, long multi-step tool use, best for hard analysis and agentic work. Slowest and most expensive of the set.",
+      "quality": 97,
+      "priceIn": 5.0,
+      "priceOut": 25.0,
+      "typicalLatencyMs": 2300,
+      "thinking": "budget"
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "vendor": "Anthropic",
+      "modelId": "us.anthropic.claude-sonnet-4-6",
+      "strengths": "Strong all-rounder: excellent instruction following, coding and tool use at mid price and speed. The chatbot's starting model.",
+      "quality": 93,
+      "priceIn": 3.0,
+      "priceOut": 15.0,
+      "typicalLatencyMs": 980,
+      "thinking": "budget"
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "vendor": "Anthropic",
+      "modelId": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "strengths": "Fast, low-cost Claude for high-volume, latency-sensitive tasks with solid tool use.",
+      "quality": 82,
+      "priceIn": 1.0,
+      "priceOut": 5.0,
+      "typicalLatencyMs": 640,
+      "thinking": "budget"
+    },
+    {
+      "id": "nova-pro",
+      "name": "Amazon Nova Pro",
+      "vendor": "Amazon",
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "strengths": "Amazon's balanced multimodal model: good accuracy, document and video understanding, competitive price.",
+      "quality": 74,
+      "priceIn": 0.8,
+      "priceOut": 3.2,
+      "typicalLatencyMs": 750
+    },
+    {
+      "id": "llama4-maverick",
+      "name": "Llama 4 Maverick",
+      "vendor": "Meta",
+      "modelId": "us.meta.llama4-maverick-17b-instruct-v1:0",
+      "strengths": "Open-weights mixture-of-experts model with very low latency and cost; strong multilingual and image understanding.",
+      "quality": 76,
+      "priceIn": 0.24,
+      "priceOut": 0.97,
+      "typicalLatencyMs": 390
+    },
+    {
+      "id": "mistral-large-3",
+      "name": "Mistral Large 3",
+      "vendor": "Mistral AI",
+      "modelId": "mistral.mistral-large-3-675b-instruct",
+      "strengths": "Large open-weights model strong at multilingual text, coding and function calling; very fast here.",
+      "quality": 81,
+      "priceIn": 0.5,
+      "priceOut": 1.5,
+      "typicalLatencyMs": 370
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "OpenAI gpt-oss-120b",
+      "vendor": "OpenAI",
+      "modelId": "openai.gpt-oss-120b-1:0",
+      "strengths": "Open-weights reasoning model from OpenAI: strong STEM and chain-of-thought reasoning at the lowest price in the set.",
+      "quality": 80,
+      "priceIn": 0.15,
+      "priceOut": 0.6,
+      "typicalLatencyMs": 420
+    },
+    {
+      "id": "deepseek-v3-2",
+      "name": "DeepSeek V3.2",
+      "vendor": "DeepSeek",
+      "modelId": "deepseek.v3.2",
+      "strengths": "Open-weights model strong at coding and math with efficient long-context handling; moderate latency.",
+      "quality": 85,
+      "priceIn": 0.62,
+      "priceOut": 1.85,
+      "typicalLatencyMs": 1400
+    }
+  ]
+}

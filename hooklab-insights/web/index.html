@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookLab Insights</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><h1>HookLab Insights</h1><span class="tag">ask anything about the deployment, the design, and the logs</span><a class="navlink" href="https://www.awsteach.com/">&larr; Back to HookLab</a></header>
+<div id="gate" class="card narrow" hidden><h2>Sign in through HookLab</h2><p id="gate-msg"></p><p><a href="https://www.awsteach.com/">Open HookLab</a>, sign in (or register, any username, no email), then click <b>Insights &amp; AI chatbot</b> in its header. No separate credentials are needed.</p></div>
+<main id="app" hidden>
+  <nav><button data-tab="chat" class="on">Chatbot</button><button data-tab="lab">Model Lab</button><button data-tab="llm">LLM prompts &amp; reasoning</button><button data-tab="logs">AWS logs</button><button data-tab="kb">Project knowledge</button><span id="who"></span></nav>
+  <section id="tab-chat" class="tab">
+    <div id="chat"></div>
+    <form id="chat-form"><input id="q" maxlength="1000" placeholder="e.g. How many AWS resource types are in use? Where does the data come from? What did the chatbot reason about last?" autocomplete="off" required><button id="send">Ask</button></form>
+    <p class="muted">Model: Claude Sonnet 4.6 on Amazon Bedrock. Answers are grounded in <code>projectknowledge.md</code> and live log/resource lookups. Every prompt and its reasoning is logged and visible under the next tab.</p>
+  </section>
+  <section id="tab-lab" class="tab" hidden>
+    <p class="muted">Bedrock lets this app switch LLMs without redeploying. Set your preferences (the three sliders always add up to 100%) and click <b>Evaluate &amp; apply</b>: the agent probes all 8 models live, ranks them for your weights, and, if another model is clearly better, updates the <b>AppConfig</b> setting so the chatbot's very next answers use it. Everyone shares the same live setting.</p>
+    <div class="card" id="lab-controls">
+      <div class="slider"><label for="w-quality">Quality</label><input type="range" id="w-quality" min="0" max="100" step="1" value="50"><output id="o-quality">50</output>%</div>
+      <div class="slider"><label for="w-cost">Cost</label><input type="range" id="w-cost" min="0" max="100" step="1" value="25"><output id="o-cost">25</output>%</div>
+      <div class="slider"><label for="w-latency">Latency</label><input type="range" id="w-latency" min="0" max="100" step="1" value="25"><output id="o-latency">25</output>%</div>
+      <div class="row"><button id="lab-go">Evaluate &amp; apply</button><button id="lab-reset" class="sec">Reset sliders to 50 / 25 / 25</button><span id="lab-total" class="muted">Total: 100%</span></div>
+      <p id="lab-status" class="muted"></p>
+    </div>
+    <h3>Current live model: <span id="lab-active"></span></h3>
+    <p class="muted" id="lab-applied"></p>
+    <div class="tablewrap"><table id="lab-table"></table></div>
+    <p class="muted">Scores are 0-100 per dimension (quality: editorial index, not a benchmark; cost: approximate list prices, blended 3:1 input:output; latency: measured by the last evaluation's live probes). Composite = weighted sum. The model only switches when the best model beats the current one by at least the hysteresis margin (3 points).</p>
+    <h4>Recent evaluations</h4><div id="lab-history"></div>
+  </section>
+  <section id="tab-llm" class="tab" hidden>
+    <div class="row"><label>Window <select id="llm-min"><option value="60">1 hour</option><option value="1440" selected>24 hours</option><option value="10080">7 days</option></select></label><label>Filter <input id="llm-filter" placeholder="word(s), e.g. a username"></label><button id="llm-go">Load</button></div>
+    <p class="muted">Every LLM call in this project (the HookLab app itself has none; the only LLM is this chatbot): prompt, tool calls, the model's reasoning, response, tokens and latency.</p>
+    <div id="llm-out"></div>
+  </section>
+  <section id="tab-logs" class="tab" hidden>
+    <div class="row"><label>Source <select id="log-src"></select></label><label>Window <select id="log-min"><option value="15">15 min</option><option value="60">1 hour</option><option value="1440" selected>24 hours</option><option value="10080">7 days</option></select></label><label>Contains <input id="log-filter" placeholder="word(s)"></label><button id="log-go">Fetch</button></div>
+    <p id="log-meta" class="muted"></p><div id="log-out"></div>
+  </section>
+  <section id="tab-kb" class="tab" hidden><p class="muted">The exact <code>projectknowledge.md</code> the chatbot reads. <span id="kb-meta"></span></p><pre id="kb-out" class="kb"></pre></section>
+</main>
+<script src="/score.js"></script><script src="/app.js"></script></body></html>

@@ -1,0 +1,4 @@
+{
+  "app": "npx tsx bin/hooklab.ts",
+  "context": { "@aws-cdk/core:newStyleStackSynthesis": true }
+}

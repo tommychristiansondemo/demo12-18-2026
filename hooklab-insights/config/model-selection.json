@@ -1,0 +1,12 @@
+{
+  "weights": {
+    "quality": 50,
+    "cost": 25,
+    "latency": 25
+  },
+  "activeModelId": "claude-sonnet-4-6",
+  "switchThreshold": 3,
+  "probes": {},
+  "lastEvaluation": null,
+  "history": []
+}

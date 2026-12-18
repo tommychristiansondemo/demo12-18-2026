@@ -1,0 +1,43 @@
+{
+  "name": "hooklab-insights",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Class Insights for HookLab: knowledge-grounded Bedrock chatbot + log explorer",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "jest",
+    "deploy": "bash scripts/deploy.sh",
+    "knowledge": "node scripts/publish-knowledge.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "teardown": "bash scripts/teardown.sh"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/test"
+    ]
+  },
+  "devDependencies": {
+    "@aws-sdk/client-appconfigdata": "^3.1193.0",
+    "@aws-sdk/client-bedrock-agentcore": "^3.1193.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1193.0",
+    "@aws-sdk/client-cloudformation": "^3.1193.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.1193.0",
+    "@aws-sdk/client-dynamodb": "^3.1193.0",
+    "@aws-sdk/client-lambda": "^3.1193.0",
+    "@aws-sdk/client-s3": "^3.1193.0",
+    "@aws-sdk/lib-dynamodb": "^3.1193.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1151.0",
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1",
+    "esbuild": "^0.28.2",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
